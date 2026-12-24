@@ -1,236 +1,301 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Meta Tags SEO -->
-    <title>Vinos Unión - Vinos Artesanales del Valle del Cauca</title>
-    <meta name="description" content="Descubre los mejores vinos artesanales de La Unión, Valle del Cauca. Vinos abocados, blancos, rosados y cremas alcoholizadas de alta calidad.">
-    <meta name="keywords" content="vinos artesanales, vinos colombianos, vinos valle del cauca, vinos unión, cremas alcoholizadas, anchetas de vino">
-    <meta name="author" content="Vinos Unión">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph para Redes Sociales -->
-    <meta property="og:title" content="Vinos Unión - Vinos Artesanales del Valle del Cauca">
-    <meta property="og:description" content="Descubre los mejores vinos artesanales de La Unión, Valle del Cauca. Vinos abocados, blancos, rosados y cremas alcoholizadas.">
-    <meta property="og:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/1x/logo.png">
-    <meta property="og:url" content="https://www.vinosunion.com">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Vinos Unión">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Vinos Unión - Vinos Artesanales del Valle del Cauca">
-    <meta name="twitter:description" content="Descubre los mejores vinos artesanales de La Unión, Valle del Cauca.">
-    <meta name="twitter:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/1x/logo.png">
-    <meta name="twitter:url" content="https://www.vinosunion.com">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="plantillas_web_1/imagenes_web/1x/logo.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.vinosunion.com">
-
-    <!-- Preconnect para Google Fonts (mejora velocidad de carga) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Schema Markup para Rich Snippets -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Winery",
-        "name": "Vinos Unión",
-        "description": "Vinos artesanales de La Unión, Valle del Cauca",
-        "url": "https://www.vinosunion.com",
-        "telephone": "+57-300-494-1172",
-        "email": "vinosunion@gmail.com",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "La Unión",
-            "addressRegion": "Valle del Cauca",
-            "addressCountry": "CO"
-        },
-        "openingHours": "Mo-Su",
-        "priceRange": "$$",
-        "sameAs": [
-            "https://www.instagram.com/alex_vinosunion/"
-        ]
-    }
-    </script>
-
-    <!-- Estilos -->
-    <link rel="stylesheet" href="estilos1.css">
-    <link rel="stylesheet" href="mejoras.css">
+    <title>Vinos Unión — Vinos Artesanales del Valle del Cauca</title>
+    <meta name="description" content="Descubre los mejores vinos artesanales de La Unión, Valle del Cauca. Vinos abocados, blancos, rosados, jerez y cremas alcoholizadas.">
+    <link rel="icon" type="image/png" href="plantillas_web_1/imagenes_web/1x/logo.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header" role="banner">
+    <!-- Navbar -->
+    <header class="site-header" role="banner">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo" aria-label="Vinos Unión Inicio">
+                <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Logo Vinos Unión" width="58" height="58">
+                <span class="brand-name">VINOS <span>UNIÓN</span></span>
+            </a>
 
-        <div class="menu container">
-            <img class="logo" src="plantillas_web_1/imagenes_web/1x/logo.png"
-                 alt="Vinos Unión - Logo de vinos artesanales del Valle del Cauca"
-                 width="120" height="120">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+                </svg>
+            </button>
 
-            <input type="checkbox" id="menu"/>
-            <label for="menu">
-                <img src="plantillas_web_1/imagenes_web/menu_24dp_5F6368_FILL0_wght400_GRAD0_opsz24.svg"
-                     class="menu-icono" alt="Abrir menú de navegación" width="25" height="25">
-            </label>
-            <nav class="navbar" role="navigation" aria-label="Menú principal">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <nav class="navbar" aria-label="Menú principal">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Inicio</a></li>
                     <li><a href="quienes_somos.html">Quiénes Somos</a></li>
                     <li><a href="productos.html">Productos</a></li>
                     <li><a href="anchetas.html">Anchetas</a></li>
-                    <li><a href="ofertas.html">Ofertas</a></li>
                     <li><a href="recetas.html">Recetas</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </nav>
-        </div>
 
-        <div class="header-content container">
-            <h1>Vinos Artesanales del Valle del Cauca</h1>
-            <p>En La Unión Valle, bajo el cálido abrazo del sol y la dulce caricia de la brisa, nace la magia en cada botella de Vinos Unión. Aquí, las vides escriben sus historias en las tierras generosas, mientras las manos apasionadas de nuestros viticultores cuidan cada detalle con amor y dedicación.</p>
-            <a href="quienes_somos.html" class="bottone2">Conoce nuestra historia</a>
+            <div class="nav-actions">
+                <a href="productos.html" class="btn btn-dorado btn-sm">Ver Catálogo</a>
+            </div>
         </div>
-
     </header>
 
-    <main role="main">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-badge">La Unión, Valle del Cauca · Desde 2021</span>
+                <h1>Vinos Artesanales que <span>Unen Momentos</span></h1>
+                <p class="hero-lead">
+                    En La Unión, Valle del Cauca, bajo el cálido abrazo del sol y la dulce caricia de la brisa, nace la magia en cada botella de Vinos Unión. Vinos de uva Isabela y cremas alcoholizadas elaborados con tradición familiar.
+                </p>
+                <div class="hero-ctas">
+                    <a href="productos.html" class="btn btn-dorado">Explorar Productos</a>
+                    <a href="anchetas.html" class="btn btn-outline-blanco">Ver Anchetas</a>
+                </div>
 
-        <!-- Sección Tipos de Vinos -->
-        <section class="vinos-1 fade-in" aria-labelledby="tipos-vinos">
-            <div class="abocado-content">
-                <h2 id="tipos-vinos">Nuestros Vinos Artesanales</h2>
-                <p class="txt-p">Nuestros vinos dulces son el resultado de un proceso meticuloso, donde la destreza del enólogo se fusiona con la pasión artesanal. Cada fermentación es como una danza, una transformación mágica que da vida a vinos abocados, rosados y blancos, cada uno con su identidad única.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>100%</strong>
+                        <span>Elaboración artesanal</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>9+</strong>
+                        <span>Sabores y presentaciones</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>2021</strong>
+                        <span>Tradición familiar</span>
+                    </div>
+                </div>
+            </div>
 
-                <div class="abocado-group">
-                    <div class="vino-1 fade-in">
-                        <img src="plantillas_web_1/imagenes_web/botella_edit_jerez.png"
-                             alt="Vino Jerez Vinos Unión - Elaborado con uva Isabela"
-                             width="200" height="300" loading="lazy">
+            <div class="hero-visual fade-in">
+                <div class="hero-card-showcase">
+                    <img src="plantillas_web_1/imagenes_web/botella_edit_abocado.png" alt="Vino Abocado Artesanal Vinos Unión">
+                    <span class="tag">Edición Emblemática</span>
+                    <h3>Vino Abocado 750ml</h3>
+                    <p>Elaborado con uva Isabela del Valle del Cauca. Dulzura equilibrada y cuerpo profundo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Vinos Emblemáticos -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-eyebrow">Nuestra Cava</span>
+                    <h2>Nuestros Vinos Artesanales</h2>
+                    <p>Cada fermentación es una transformación cuidadosa que da vida a vinos con identidad propia, ideales para celebrar o regalar.</p>
+                </div>
+
+                <div class="vinos-grid">
+                    <article class="vino-card fade-in">
+                        <div class="vino-card-img">
+                            <img src="plantillas_web_1/imagenes_web/botella_edit_jerez.png" alt="Vino Jerez Vinos Unión" loading="lazy">
+                        </div>
                         <h3>Vino Jerez</h3>
-                        <p>Vino Jerez un vértigo enológico donde la brisa de la costa se alía con la sabiduría de la solera. Despliega un mosaico de aromas que oscila entre la salina caricia del albero y el susurro ambarino de una paciencia infinita. Su esencia es un diálogo milenario entre el vino, el aire y el tiempo.</p>
-                    </div>
-                    <div class="vino-1 fade-in">
-                        <img src="plantillas_web_1/imagenes_web/botella_edit_abocado.png"
-                             alt="Vino Abocado Vinos Unión - Elaborado con uva Isabela"
-                             width="200" height="300" loading="lazy">
+                        <p>Mosaico de aromas entre la caricia salina y el susurro ambarino de una paciencia infinita.</p>
+                        <div class="vino-card-price">$37.000 COP</div>
+                        <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20quiero%20pedir%20Vino%20Jerez%20750ml" target="_blank" rel="noopener" class="btn btn-outline-oscuro btn-sm">Pedir ahora</a>
+                    </article>
+
+                    <article class="vino-card fade-in">
+                        <div class="vino-card-img">
+                            <img src="plantillas_web_1/imagenes_web/botella_edit_abocado.png" alt="Vino Abocado Vinos Unión" loading="lazy">
+                        </div>
                         <h3>Vino Abocado</h3>
-                        <p>Sumérgete en la experiencia sensorial de nuestro Vino Abocado, un elixir enológico que cautiva los sentidos con su profunda elegancia. Con un matiz cromático que oscila entre los matices más ricos de la paleta, este vino se viste con una tonalidad intensa y sugerente que evoca la majestuosidad de la uva Isabela en su plenitud.</p>
-                    </div>
-                    <div class="vino-1 fade-in">
-                        <img src="plantillas_web_1/imagenes_web/botella_edit_blanco.png"
-                             alt="Vino Blanco Vinos Unión - Elaborado con uva Isabela"
-                             width="200" height="300" loading="lazy">
+                        <p>Tonalidad intensa y sugerente que evoca la majestuosidad de la uva Isabela en su plenitud.</p>
+                        <div class="vino-card-price">$34.000 COP</div>
+                        <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20quiero%20pedir%20Vino%20Abocado%20750ml" target="_blank" rel="noopener" class="btn btn-outline-oscuro btn-sm">Pedir ahora</a>
+                    </article>
+
+                    <article class="vino-card fade-in">
+                        <div class="vino-card-img">
+                            <img src="plantillas_web_1/imagenes_web/botella_edit_blanco.png" alt="Vino Blanco Vinos Unión" loading="lazy">
+                        </div>
                         <h3>Vino Blanco</h3>
-                        <p>En cada copa de nuestro vino blanco, la esencia suave y refinada de la uva Isabela se despliega como una sinfonía de elegancia. Su tonalidad clara es el lienzo donde se pintan los delicados matices de sabor, creando una experiencia sensorial que acaricia el paladar con su dulzura sutil y su carácter distinguido.</p>
-                    </div>
-                    <div class="vino-1 fade-in">
-                        <img src="plantillas_web_1/imagenes_web/botella_edit_rosa.png"
-                             alt="Vino Rosado Vinos Unión - Elaborado con uva Isabela"
-                             width="200" height="300" loading="lazy">
+                        <p>Esencia suave y refinada de la uva Isabela que acaricia el paladar con dulzura sutil.</p>
+                        <div class="vino-card-price">$34.000 COP</div>
+                        <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20quiero%20pedir%20Vino%20Blanco%20750ml" target="_blank" rel="noopener" class="btn btn-outline-oscuro btn-sm">Pedir ahora</a>
+                    </article>
+
+                    <article class="vino-card fade-in">
+                        <div class="vino-card-img">
+                            <img src="plantillas_web_1/imagenes_web/botella_edit_rosa.png" alt="Vino Rosado Vinos Unión" loading="lazy">
+                        </div>
                         <h3>Vino Rosado</h3>
-                        <p>Nuestro vino Rosado es un homenaje al equilibrio entre la sofisticación visual y el deleite gustativo, llevando al paladar a un viaje de placer sensorial donde la dulzura de la uva se convierte en un suspiro de refinamiento en cada gota.</p>
-                    </div>
+                        <p>Equilibrio entre sofisticación visual y deleite gustativo en cada gota.</p>
+                        <div class="vino-card-price">$34.000 COP</div>
+                        <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20quiero%20pedir%20Vino%20Rosado%20750ml" target="_blank" rel="noopener" class="btn btn-outline-oscuro btn-sm">Pedir ahora</a>
+                    </article>
                 </div>
-                <a href="productos.html" class="bottone1">Ver todos nuestros productos</a>
+
+                <div style="text-align:center; margin-top:42px;">
+                    <a href="productos.html" class="btn btn-oscuro">Ver Catálogo Completo</a>
+                </div>
             </div>
         </section>
 
-        <!-- Sección Productos -->
-        <section class="productos" aria-labelledby="nuestros-productos">
-            <div class="productos-content container">
-                <h2 id="nuestros-productos">Nuestros Productos</h2>
+        <!-- Categorías -->
+        <section class="section section-oscura">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-eyebrow">Para Cada Ocasión</span>
+                    <h2>Nuestras Líneas de Producto</h2>
+                    <p>Desde botellas clásicas y cremas suaves hasta garrafas recargables y anchetas listas para regalar.</p>
+                </div>
 
-                <div class="productos-group">
-                    <div class="producto-1">
-                        <img src="plantillas_web_1/imagenes_web/copa-con-vino.png"
-                             alt="Vinos artesanales Vinos Unión"
-                             width="180" height="180" loading="lazy">
+                <div class="categorias-grid">
+                    <div class="categoria-card fade-in">
+                        <div class="categoria-icon">
+                            <img src="plantillas_web_1/imagenes_web/copa-con-vino.png" alt="Icono Vinos Artesanales" loading="lazy">
+                        </div>
                         <h3>Vinos Artesanales</h3>
+                        <p>Botellas de 750ml, Suprema de 1200ml, Garrafas de 1000ml y Minis de 100ml.</p>
+                        <a href="productos.html#catalogo" class="btn btn-outline-blanco btn-sm">Ver Vinos</a>
                     </div>
-                    <div class="producto-1">
-                        <img src="plantillas_web_1/imagenes_web/copa-crema.png"
-                             alt="Cremas alcoholizadas Vinos Unión"
-                             width="180" height="180" loading="lazy">
+
+                    <div class="categoria-card fade-in">
+                        <div class="categoria-icon">
+                            <img src="plantillas_web_1/imagenes_web/copa-crema.png" alt="Icono Cremas Alcoholizadas" loading="lazy">
+                        </div>
                         <h3>Cremas Alcoholizadas</h3>
+                        <p>Sabores irresistibles de Whisky, Uva, Sandía, Maracuyá y Café en 4 tamaños.</p>
+                        <a href="productos.html#catalogo" class="btn btn-outline-blanco btn-sm">Ver Cremas</a>
                     </div>
-                    <div class="producto-1">
-                        <img src="plantillas_web_1/imagenes_web/icon-ancheta.png"
-                             alt="Anchetas de vino Vinos Unión"
-                             width="180" height="180" loading="lazy">
+
+                    <div class="categoria-card fade-in">
+                        <div class="categoria-icon">
+                            <img src="plantillas_web_1/imagenes_web/icon-ancheta.png" alt="Icono Anchetas Especiales" loading="lazy">
+                        </div>
                         <h3>Anchetas Especiales</h3>
+                        <p>Presentaciones en fique, madera y flores pensadas para sorprender en fechas especiales.</p>
+                        <a href="anchetas.html" class="btn btn-outline-blanco btn-sm">Ver Anchetas</a>
                     </div>
                 </div>
-
-                <p>Te invitamos a explorar nuestra tienda y descubrir la calidad, el sabor y la tradición que ponemos en cada uno de nuestros productos. ¡Deleita tus sentidos y encuentra el licor perfecto para cada momento!</p>
-                <a href="productos.html" class="bottone2">Descubre nuestros productos</a>
             </div>
         </section>
 
-        <!-- Sección Nuestra Historia -->
-        <section class="general fade-in" aria-labelledby="sobre-nosotros">
-            <div class="general-1">
-                <h2 id="sobre-nosotros">Nuestra Historia</h2>
-                <p>Vinos Unión nació de una simple pero significativa experiencia familiar que transformó nuestra pasión en un proyecto que hoy nos llena de orgullo. En octubre de 2021, durante una visita a mi familia en La Unión, Valle del Cauca, decidí llevar algunos vinos de la región como obsequio para unos amigos en Medellín.</p>
-                <a href="quienes_somos.html" class="bottone2">Conoce más sobre nosotros</a>
-            </div>
-            <div class="general-2" role="img" aria-label="Viñedos de Vinos Unión en La Unión, Valle del Cauca"></div>
-        </section>
-
-        <!-- Sección Misión y Visión -->
-        <section class="general fade-in" aria-labelledby="mision-vision">
-            <div class="general-3" role="img" aria-label="Proceso de elaboración de vinos artesanales Vinos Unión"></div>
-            <div class="general-1">
-                <h2 id="mision-vision">Misión y Visión</h2>
-                <p>En Vinos Unión, nuestra misión es ofrecer vinos artesanales de alta calidad, resaltando la tradición vinícola de La Unión, Valle del Cauca, para crear momentos inolvidables. Nuestra visión es ser líderes en vinos colombianos, expandiéndonos globalmente para 2030 y conectando a más personas con nuestra cultura y pasión vinícola.</p>
-                <a href="contacto.html" class="bottone2">Contáctanos</a>
+        <!-- Historia -->
+        <section class="section section-crema">
+            <div class="container split-section">
+                <div class="split-media fade-in">
+                    <img src="plantillas_web_1/imagenes_web/edit_foto_3.jpg" alt="Viñedos en La Unión, Valle del Cauca" loading="lazy">
+                </div>
+                <div class="split-content fade-in">
+                    <span class="section-eyebrow">Nuestra Historia</span>
+                    <h2>De una Visita Familiar a Toda Colombia</h2>
+                    <p>En octubre de 2021, durante una visita a nuestra familia en La Unión, Valle del Cauca, llevamos algunos vinos de la región como obsequio para unos amigos en Medellín. Al probarlos, quedaron tan encantados con su sabor único que nació Vinos Unión.</p>
+                    <p>Hoy representamos la conexión entre la familia, los amigos y los momentos especiales que perduran en el tiempo.</p>
+                    <a href="quienes_somos.html" class="btn btn-oscuro">Conoce nuestra historia</a>
+                </div>
             </div>
         </section>
 
+        <!-- Misión y Visión / Distribuidores -->
+        <section class="section">
+            <div class="container split-section reverse">
+                <div class="split-media fade-in">
+                    <img src="plantillas_web_1/imagenes_web/2147764869.jpg" alt="Proceso artesanal Vinos Unión" loading="lazy">
+                </div>
+                <div class="split-content fade-in">
+                    <span class="section-eyebrow">Propósito &amp; Crecimiento</span>
+                    <h2>Misión y Visión 2030</h2>
+                    <p><strong>Misión:</strong> Ofrecer vinos artesanales de alta calidad, resaltando la tradición vinícola de La Unión, Valle del Cauca, para crear momentos inolvidables.</p>
+                    <p><strong>Visión:</strong> Ser líderes en vinos colombianos, expandiéndonos nacional e internacionalmente para 2030 y conectando a más personas con nuestra cultura vinícola.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+                        <a href="contacto.html" class="btn btn-dorado">Quiero ser Distribuidor</a>
+                        <a href="recetas.html" class="btn btn-outline-oscuro">Ver Recetas de Maridaje</a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="footer-content container">
-            <div class="link colsm-6">
-                <img src="plantillas_web_1/imagenes_web/1x/logo.png"
-                     alt="Vinos Unión - Vinos artesanales del Valle del Cauca"
-                     width="100" height="100" loading="lazy">
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Vinos Unión" loading="lazy">
+                    <p>Vinos artesanales y cremas alcoholizadas elaboradas con pasión en La Unión, Valle del Cauca.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="quienes_somos.html">Quiénes Somos</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="anchetas.html">Anchetas</a></li>
+                        <li><a href="recetas.html">Recetas</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Teléfonos</h4>
+                    <ul>
+                        <li>Alexander Quintero Fernández<br><a href="tel:+573012595478">301 259 5478</a></li>
+                        <li>Stella Ortiz Cardona<br><a href="tel:+573004941172">300 494 1172</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Correo y Redes</h4>
+                    <ul>
+                        <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
+                        <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
+                    </ul>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/573004941172" target="_blank" rel="noopener" aria-label="WhatsApp">
+                            <img src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp">
+                        </a>
+                        <a href="https://www.instagram.com/vinosunion.oficial/" target="_blank" rel="noopener" aria-label="Instagram">
+                            <img src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram">
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class="link colsm-6">
-                <h3>Teléfono</h3>
-                <ul>
-                    <li>Alexander Quintero Fernández<br> <a href="tel:+573012595478">301 259 5478</a></li>
-                    <li>Stella Ortiz Cardona<br> <a href="tel:+573004941172">300 494 1172</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Correo Electrónico</h3>
-                <ul>
-                    <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
-                    <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Redes Sociales</h3>
-                <p class="rrss">
-                    <a href="https://wa.me/573004941172" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp Vinos Unión" loading="lazy">
-                    </a>
-                    <a href="https://www.instagram.com/vinosunion.oficial/" aria-label="Seguir en Instagram" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram Vinos Unión" loading="lazy">
-                    </a>
-                </p>
+
+            <div class="footer-bottom">
+                <span>© Vinos Unión · La Unión, Valle del Cauca, Colombia</span>
+                <span>Vinos Artesanales del Valle del Cauca</span>
             </div>
         </div>
     </footer>
 
-    <script src="mejoras.js"></script>
+    <!-- Carrito / WhatsApp Flotante -->
+    <div class="cart-fab">
+        <button type="button" class="cart-toggle-btn" id="cart-toggle" aria-label="Ver pedido">
+            Mi Pedido (<span id="cart-count">0</span>)
+        </button>
+        <a href="https://wa.me/573004941172?text=%C2%A1Hola%20Vinos%20Uni%C3%B3n!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido." target="_blank" rel="noopener" class="wa-btn-float" aria-label="Contactar por WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+    </div>
+
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Resumen de pedido">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total estimado</span>
+                <span id="cart-total-value">$0</span>
+            </div>
+            <button type="button" class="btn btn-whatsapp" id="cart-send-whatsapp" style="width:100%;">Enviar Pedido por WhatsApp</button>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
 </body>
 </html>
+
