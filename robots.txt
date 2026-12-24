@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /distribuidores.html
+
+Sitemap: https://www.vinosunion.com/sitemap.xml

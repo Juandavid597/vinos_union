@@ -1,20 +1,21 @@
 /* ============================================================
-   VINOS UNIÓN — PROPUESTA INTERACTIVA (app.js)
+   VINOS UNIÓN — INTERACTIVIDAD, CATÁLOGO Y WHATSAPP (app.js)
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
+    const WA_PHONE = '573004941172';
     const header = document.querySelector('.site-header');
     const navToggle = document.getElementById('nav-toggle');
     const navLinks = document.getElementById('nav-links');
 
+    function formatCOP(value) {
+        return '$' + Number(value).toLocaleString('es-CO');
+    }
+
     /* 1. Navbar scroll state */
     function handleScroll() {
         if (!header) return;
-        if (window.scrollY > 30) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
+        header.classList.toggle('scrolled', window.scrollY > 30);
     }
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -34,7 +35,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    /* 3. Animaciones de entrada al hacer scroll */
+    /* 3. Toast de notificación */
+    let toastEl = document.getElementById('app-toast');
+    if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.id = 'app-toast';
+        toastEl.className = 'app-toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+    }
+    let toastTimer = null;
+    function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toastEl.classList.remove('show');
+        }, 2400);
+    }
+
+    /* 4. Animaciones de entrada al hacer scroll */
     const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -42,38 +62,153 @@ document.addEventListener('DOMContentLoaded', function () {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
-    document.querySelectorAll('.fade-in').forEach(function (el) {
-        observer.observe(el);
-    });
+    function observeFadeIns() {
+        document.querySelectorAll('.fade-in:not(.visible)').forEach(function (el) {
+            observer.observe(el);
+        });
+    }
+    observeFadeIns();
 
-    /* 4. Filtros de catálogo (productos.html) */
+    /* 5. Renderizado dinámico desde data/catalogo.js */
+    const retailGrid = document.getElementById('productos-grid');
+    const anchetasGrid = document.getElementById('anchetas-grid');
+    const wholesaleGrid = document.getElementById('distribuidores-grid');
+
+    if (retailGrid && window.VINOS_DATA) {
+        retailGrid.innerHTML = window.VINOS_DATA.productos.map(function (p) {
+            return (
+                '<article class="producto-card fade-in" data-category="' + p.category + '" data-search="' + (p.name + ' ' + p.categoryLabel + ' ' + p.presentation).toLowerCase() + '">' +
+                    '<div class="producto-media">' +
+                        '<span class="producto-badge">' + p.badge + '</span>' +
+                        '<img src="' + p.image + '" alt="' + p.name + ' ' + p.presentation + '" loading="lazy" decoding="async">' +
+                    '</div>' +
+                    '<div class="producto-body">' +
+                        '<span class="producto-meta">' + p.categoryLabel + '</span>' +
+                        '<h3>' + p.name + '</h3>' +
+                        '<p>' + p.description + '</p>' +
+                        '<div class="producto-footer">' +
+                            '<span class="producto-precio">' + formatCOP(p.retailPrice) + '</span>' +
+                            '<div class="producto-actions">' +
+                                '<button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="' + p.name + '" data-presentation="' + p.presentation + '" data-price="' + p.retailPrice + '">+ Agregar</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>'
+            );
+        }).join('');
+        observeFadeIns();
+    }
+
+    if (anchetasGrid && window.VINOS_DATA) {
+        anchetasGrid.innerHTML = window.VINOS_DATA.anchetas.map(function (a) {
+            return (
+                '<article class="producto-card fade-in">' +
+                    '<div class="producto-media">' +
+                        '<span class="producto-badge">' + a.badge + '</span>' +
+                        '<img src="' + a.image + '" alt="' + a.name + '" loading="lazy" decoding="async">' +
+                    '</div>' +
+                    '<div class="producto-body">' +
+                        '<span class="producto-meta">' + a.categoryLabel + '</span>' +
+                        '<h3>' + a.name + '</h3>' +
+                        '<p>' + a.description + '</p>' +
+                        '<div class="producto-footer">' +
+                            '<span class="producto-precio">' + formatCOP(a.retailPrice) + '</span>' +
+                            '<div class="producto-actions">' +
+                                '<button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="' + a.name + '" data-presentation="' + a.presentation + '" data-price="' + a.retailPrice + '">+ Agregar</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>'
+            );
+        }).join('');
+        observeFadeIns();
+    }
+
+    if (wholesaleGrid && window.VINOS_DATA) {
+        const wholesaleItems = window.VINOS_DATA.productos.concat(window.VINOS_DATA.anchetas).filter(function (item) {
+            return Array.isArray(item.wholesaleTiers) && item.wholesaleTiers.length > 0;
+        });
+
+        wholesaleGrid.innerHTML = wholesaleItems.map(function (item) {
+            const minQty = item.wholesaleTiers[0].min;
+            const tiersHtml = item.wholesaleTiers.map(function (t) {
+                return '<div class="precio-tier"><span>' + t.label + '</span><strong>' + formatCOP(t.price) + '</strong></div>';
+            }).join('');
+
+            return (
+                '<article class="producto-card fade-in" data-category="' + item.category + '" data-search="' + (item.name + ' ' + item.categoryLabel + ' ' + item.presentation).toLowerCase() + '">' +
+                    '<div class="producto-media">' +
+                        '<span class="producto-badge">' + item.badge + '</span>' +
+                        '<img src="' + item.image + '" alt="' + item.name + ' ' + item.presentation + '" loading="lazy" decoding="async">' +
+                    '</div>' +
+                    '<div class="producto-body">' +
+                        '<span class="producto-meta">' + item.categoryLabel + ' · ' + item.presentation + '</span>' +
+                        '<h3>' + item.name + '</h3>' +
+                        '<div class="precios-mayoristas">' + tiersHtml + '</div>' +
+                        '<div class="wholesale-qty-row">' +
+                            '<label for="qty-' + item.id + '">Cantidad:</label>' +
+                            '<input type="number" id="qty-' + item.id + '" class="wholesale-qty-input" min="' + minQty + '" value="' + minQty + '">' +
+                            '<button type="button" class="btn btn-dorado btn-sm add-wholesale" data-id="' + item.id + '">+ Agregar</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>'
+            );
+        }).join('');
+        observeFadeIns();
+    }
+
+    /* 6. Filtros por categoría y búsqueda en tiempo real */
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const productCards = document.querySelectorAll('.producto-card[data-category]');
+    const searchInput = document.getElementById('catalog-search');
+    const emptyMsg = document.getElementById('catalog-empty');
+    let activeCategory = 'all';
 
-    if (filterButtons.length && productCards.length) {
+    function applyCatalogFilters() {
+        const cards = document.querySelectorAll('.producto-card[data-category]');
+        if (!cards.length) return;
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            const text = card.getAttribute('data-search') || card.textContent.toLowerCase();
+            const matchesCat = activeCategory === 'all' || cat === activeCategory;
+            const matchesSearch = !query || text.indexOf(query) !== -1;
+
+            if (matchesCat && matchesSearch) {
+                card.classList.remove('hidden');
+                visibleCount += 1;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        if (emptyMsg) {
+            emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    if (filterButtons.length) {
         filterButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                const target = btn.getAttribute('data-filter');
-
+                activeCategory = btn.getAttribute('data-filter');
                 filterButtons.forEach(function (b) { b.classList.remove('active'); });
                 btn.classList.add('active');
-
-                productCards.forEach(function (card) {
-                    const category = card.getAttribute('data-category');
-                    if (target === 'all' || category === target) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
+                applyCatalogFilters();
             });
         });
     }
 
-    /* 5. Carrito / Lista de pedido rápido por WhatsApp */
-    const CART_KEY = 'vinos_union_propuesta_cart';
+    if (searchInput) {
+        searchInput.addEventListener('input', applyCatalogFilters);
+    }
+
+    /* 7. Carrito Retail y Mayorista por WhatsApp */
+    const isWholesalePage = Boolean(wholesaleGrid);
+    const CART_KEY = isWholesalePage ? 'vinos_union_wholesale_cart' : 'vinos_union_retail_cart';
+
     const cartToggle = document.getElementById('cart-toggle');
     const cartDrawer = document.getElementById('cart-drawer');
     const cartBackdrop = document.getElementById('cart-backdrop');
@@ -82,6 +217,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const cartTotalEl = document.getElementById('cart-total-value');
     const cartCountEl = document.getElementById('cart-count');
     const cartSendBtn = document.getElementById('cart-send-whatsapp');
+    const cartClearBtn = document.getElementById('cart-clear-btn');
 
     function getCart() {
         try {
@@ -96,8 +232,16 @@ document.addEventListener('DOMContentLoaded', function () {
         renderCart();
     }
 
-    function formatCOP(value) {
-        return '$' + value.toLocaleString('es-CO');
+    function getWholesaleUnitPrice(itemId, qty) {
+        if (!window.VINOS_DATA) return 0;
+        const all = window.VINOS_DATA.productos.concat(window.VINOS_DATA.anchetas);
+        const found = all.find(function (i) { return i.id === itemId; });
+        if (!found || !found.wholesaleTiers) return 0;
+        let unitPrice = found.wholesaleTiers[0].price;
+        found.wholesaleTiers.forEach(function (tier) {
+            if (qty >= tier.min) unitPrice = tier.price;
+        });
+        return unitPrice;
     }
 
     function renderCart() {
@@ -108,12 +252,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (cartCountEl) cartCountEl.textContent = String(totalQty);
         if (cartTotalEl) cartTotalEl.textContent = formatCOP(totalPrice);
-
-        if (totalQty > 0) {
-            cartToggle.classList.add('has-items');
-        } else {
-            cartToggle.classList.remove('has-items');
-        }
+        cartToggle.classList.toggle('has-items', totalQty > 0);
+        if (cartClearBtn) cartClearBtn.style.display = cart.length > 0 ? 'inline-flex' : 'none';
 
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = '<p style="color:#666;font-size:0.9rem;">Aún no has agregado productos a tu pedido.</p>';
@@ -125,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<div class="cart-item">' +
                     '<div class="cart-item-info">' +
                         '<strong>' + item.name + '</strong>' +
-                        '<span>' + item.presentation + ' · ' + formatCOP(item.price) + '</span>' +
+                        '<span>' + item.presentation + ' · ' + formatCOP(item.price) + ' c/u</span>' +
                     '</div>' +
                     '<div class="cart-item-qty">' +
                         '<button type="button" data-action="dec" data-idx="' + idx + '" aria-label="Disminuir cantidad">-</button>' +
@@ -155,6 +295,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (cartClose) cartClose.addEventListener('click', closeCart);
     if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
 
+    if (cartClearBtn) {
+        cartClearBtn.addEventListener('click', function () {
+            saveCart([]);
+            showToast('Pedido vaciado');
+        });
+    }
+
     if (cartItemsContainer) {
         cartItemsContainer.addEventListener('click', function (e) {
             const btn = e.target.closest('button[data-action]');
@@ -170,15 +317,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 cart[idx].qty -= 1;
                 if (cart[idx].qty <= 0) cart.splice(idx, 1);
             }
+
+            if (isWholesalePage && cart[idx] && cart[idx].id) {
+                cart[idx].price = getWholesaleUnitPrice(cart[idx].id, cart[idx].qty);
+            }
             saveCart(cart);
         });
     }
 
-    document.querySelectorAll('.add-to-cart').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const name = btn.getAttribute('data-name');
-            const presentation = btn.getAttribute('data-presentation');
-            const price = parseInt(btn.getAttribute('data-price'), 10);
+    document.addEventListener('click', function (e) {
+        const retailBtn = e.target.closest('.add-to-cart');
+        if (retailBtn) {
+            const name = retailBtn.getAttribute('data-name');
+            const presentation = retailBtn.getAttribute('data-presentation');
+            const price = parseInt(retailBtn.getAttribute('data-price'), 10);
             const cart = getCart();
             const existing = cart.find(function (i) {
                 return i.name === name && i.presentation === presentation;
@@ -190,8 +342,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 cart.push({ name: name, presentation: presentation, price: price, qty: 1 });
             }
             saveCart(cart);
-            openCart();
-        });
+            showToast('Agregado: ' + name + ' (' + presentation + ')');
+            return;
+        }
+
+        const wholesaleBtn = e.target.closest('.add-wholesale');
+        if (wholesaleBtn && window.VINOS_DATA) {
+            const itemId = wholesaleBtn.getAttribute('data-id');
+            const all = window.VINOS_DATA.productos.concat(window.VINOS_DATA.anchetas);
+            const product = all.find(function (i) { return i.id === itemId; });
+            if (!product) return;
+
+            const qtyInput = document.getElementById('qty-' + itemId);
+            const minQty = product.wholesaleTiers[0].min;
+            const qty = Math.max(minQty, parseInt(qtyInput ? qtyInput.value : minQty, 10) || minQty);
+
+            const cart = getCart();
+            const existing = cart.find(function (i) { return i.id === itemId; });
+            if (existing) {
+                existing.qty += qty;
+                existing.price = getWholesaleUnitPrice(itemId, existing.qty);
+            } else {
+                cart.push({
+                    id: itemId,
+                    name: product.name,
+                    presentation: product.presentation,
+                    price: getWholesaleUnitPrice(itemId, qty),
+                    qty: qty
+                });
+            }
+            saveCart(cart);
+            showToast('Agregado: ' + qty + 'x ' + product.name);
+        }
     });
 
     if (cartSendBtn) {
@@ -199,23 +381,27 @@ document.addEventListener('DOMContentLoaded', function () {
             const cart = getCart();
             if (cart.length === 0) return;
 
-            const lines = ['¡Hola Vinos Unión! Quisiera hacer el siguiente pedido:', ''];
+            const headerLine = isWholesalePage
+                ? '¡Hola Vinos Unión! Soy distribuidor y quiero hacer el siguiente pedido mayorista:'
+                : '¡Hola Vinos Unión! Quisiera hacer el siguiente pedido:';
+            const lines = [headerLine, ''];
             let total = 0;
+
             cart.forEach(function (item) {
                 const sub = item.price * item.qty;
                 total += sub;
-                lines.push('• ' + item.qty + 'x ' + item.name + ' (' + item.presentation + ') — ' + formatCOP(sub));
+                lines.push('• ' + item.qty + 'x ' + item.name + ' (' + item.presentation + ') — ' + formatCOP(item.price) + ' c/u = ' + formatCOP(sub));
             });
             lines.push('', 'Total estimado: ' + formatCOP(total));
 
-            const url = 'https://wa.me/573004941172?text=' + encodeURIComponent(lines.join('\n'));
+            const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
             window.open(url, '_blank', 'noopener');
         });
     }
 
     renderCart();
 
-    /* 6. Validación del formulario de distribuidores (contacto.html) */
+    /* 8. Validación del formulario de distribuidores (contacto.html) */
     const form = document.getElementById('miForm');
     if (form) {
         const campos = {
@@ -287,14 +473,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 mensaje ? 'Mensaje: ' + mensaje : ''
             ].filter(Boolean).join('\n');
 
-            const urlWhatsApp = 'https://wa.me/573004732293?text=' + encodeURIComponent(texto);
+            const urlWhatsApp = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(texto);
             const exito = document.getElementById('form-exito');
             if (exito) exito.classList.add('visible');
             form.reset();
 
             setTimeout(function () {
                 window.open(urlWhatsApp, '_blank', 'noopener');
-            }, 700);
+            }, 600);
         });
     }
 });
