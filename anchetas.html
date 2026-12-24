@@ -1,245 +1,224 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Meta Tags SEO -->
-    <title>Anchetas - Vinos Unión | Regalos con Vinos Artesanales del Valle del Cauca</title>
-    <meta name="description" content="Descubre nuestras anchetas especiales con vinos artesanales. Regalos perfectos con velas, copas y los mejores sabores del Valle del Cauca.">
-    <meta name="keywords" content="anchetas vino colombia, regalo vino artesanal, anchetas valle del cauca, regalo con vino, caja regalo vino">
-    <meta name="author" content="Vinos Unión">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Anchetas - Vinos Unión | Regalos con Vinos Artesanales">
-    <meta property="og:description" content="Regala momentos especiales con nuestras anchetas de vinos artesanales del Valle del Cauca.">
-    <meta property="og:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/valdecito_de_amor/valdecito_de_amor_2.png">
-    <meta property="og:url" content="https://www.vinosunion.com/anchetas.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Vinos Unión">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Anchetas - Vinos Unión">
-    <meta name="twitter:description" content="Regalos especiales con vinos artesanales del Valle del Cauca.">
-    <meta name="twitter:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/valdecito_de_amor/valdecito_de_amor_2.png">
-    <meta name="twitter:url" content="https://www.vinosunion.com/anchetas.html">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="plantillas_web_1/imagenes_web/1x/logo.png">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://www.vinosunion.com/anchetas.html">
-
-    <!-- Preconnect Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Estilos -->
-    <link rel="stylesheet" href="estilos1.css">
-    <link rel="stylesheet" href="mejoras.css">
+    <title>Anchetas Especiales | Vinos Unión</title>
+    <meta name="description" content="Descubre nuestras anchetas especiales con vinos artesanales. Regalos perfectos con fique, madera y los mejores sabores del Valle del Cauca.">
+    <link rel="icon" type="image/png" href="plantillas_web_1/imagenes_web/1x/logo.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header" role="banner">
-        <div class="menu container">
-            <img class="logo" src="plantillas_web_1/imagenes_web/1x/logo.png"
-                 alt="Vinos Unión - Logo de vinos artesanales del Valle del Cauca"
-                 width="120" height="120">
+    <header class="site-header" role="banner">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo" aria-label="Vinos Unión Inicio">
+                <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Logo Vinos Unión" width="58" height="58">
+                <span class="brand-name">VINOS <span>UNIÓN</span></span>
+            </a>
 
-            <input type="checkbox" id="menu"/>
-            <label for="menu">
-                <img src="plantillas_web_1/imagenes_web/menu_24dp_5F6368_FILL0_wght400_GRAD0_opsz24.svg"
-                     class="menu-icono" alt="Abrir menú de navegación" width="25" height="25">
-            </label>
-            <nav class="navbar" role="navigation" aria-label="Menú principal">
-                <ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <nav class="navbar" aria-label="Menú principal">
+                <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="quienes_somos.html">Quiénes Somos</a></li>
                     <li><a href="productos.html">Productos</a></li>
-                    <li><a href="anchetas.html" aria-current="page">Anchetas</a></li>
-                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="anchetas.html" class="active">Anchetas</a></li>
                     <li><a href="recetas.html">Recetas</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </nav>
-        </div>
 
-        <div class="header-content container">
-            <h1>Anchetas Especiales</h1>
-            <p>Regala momentos únicos con nuestros vinos artesanales</p>
+            <div class="nav-actions">
+                <a href="productos.html" class="btn btn-dorado btn-sm">Ver Catálogo</a>
+            </div>
         </div>
     </header>
 
-    <main role="main">
+    <section class="hero hero-interno" style="background-image: linear-gradient(120deg, rgba(13, 11, 10, 0.86), rgba(91, 25, 36, 0.5)), url('plantillas_web_1/imagenes_web/medium-shot-romantic-partners-with-wine.jpg');">
+        <div class="container">
+            <span class="hero-badge">Detalles que Enamoran</span>
+            <h1>Anchetas <span>Especiales</span></h1>
+            <p class="hero-lead">Regala momentos únicos con presentaciones artesanales en fique, madera y nuestra mejor selección de vinos.</p>
+        </div>
+    </section>
 
-        <section class="catalogo" aria-labelledby="cat-anchetas">
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-eyebrow">Para Regalar</span>
+                    <h2>Nuestras Anchetas</h2>
+                    <p>Elige la presentación ideal y agrégala a tu pedido o consúltanos directamente por WhatsApp.</p>
+                </div>
 
-            <div class="titulo-categoria" style="grid-column: 1 / -1;">
-                <h2 id="cat-anchetas">Nuestras Anchetas</h2>
-            </div>
+                <div class="catalogo-grid">
 
-            <!-- <div class="container fade-in">
-                <div class="group-catalogo">
-                    <div class="img-articulo">
-                        <img src="plantillas_web_1/imagenes_web/caja_feliz_copa/caja_feliz_copa_2.png"
-                             alt="Ancheta Vino más Copa y Vela Vinos Unión" width="200" height="250" loading="lazy">
-                    </div>
-                    <div class="text-articulo">
-                        <h2>Vino + Copa y Vela</h2>
-                        <hr>
-                        <p class="descripcion-catalogo">Un regalo íntimo y especial para sorprender a quien más quieres. Combina una botella de vino artesanal con una copa elegante y una vela aromática para una velada perfecta.</p>
-                        <h5><strong>Incluye:</strong> Botella 750ml + 1 copa + 1 vela</h5>
-                        <h3 class="precio-catalogo">$89.000</h3>
-                        <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-                    </div>
+                    <article class="producto-card fade-in">
+                        <div class="producto-media">
+                            <span class="producto-badge">Más Popular</span>
+                            <img src="plantillas_web_1/imagenes_web/valdecito_de_amor/valdecito_de_amor_2.png" alt="Baldecito de Amor" loading="lazy">
+                        </div>
+                        <div class="producto-body">
+                            <span class="producto-meta">9 mini botellas</span>
+                            <h3>Baldecito de Amor</h3>
+                            <p>Nuestra ancheta más popular. Un balde lleno de amor con 9 sabores diferentes de Vinos Unión para descubrir y compartir.</p>
+                            <div class="producto-footer">
+                                <span class="producto-precio">$90.000</span>
+                                <div class="producto-actions">
+                                    <button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="Baldecito de Amor" data-presentation="9 mini botellas" data-price="90000">+ Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="producto-card fade-in">
+                        <div class="producto-media">
+                            <span class="producto-badge">Suprema 1200ml</span>
+                            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_4.png" alt="Costalito de Amor" loading="lazy">
+                        </div>
+                        <div class="producto-body">
+                            <span class="producto-meta">Saco de fique + tarjeta</span>
+                            <h3>Costalito de Amor</h3>
+                            <p>Botella Suprema 1200ml envuelta en saco de fique con lazo elegante y tarjeta personalizada. Jerez disponible por $85.000.</p>
+                            <div class="producto-footer">
+                                <span class="producto-precio">$80.000</span>
+                                <div class="producto-actions">
+                                    <button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="Costalito de Amor" data-presentation="Suprema 1200ml en fique" data-price="80000">+ Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="producto-card fade-in">
+                        <div class="producto-media">
+                            <span class="producto-badge">Botella 750ml</span>
+                            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_1.png" alt="Abrazo Artesanal" loading="lazy">
+                        </div>
+                        <div class="producto-body">
+                            <span class="producto-meta">Fique + corazón grabado</span>
+                            <h3>Abrazo Artesanal</h3>
+                            <p>Botella 750ml envuelta en fique amarrado con cabuya y corazón de madera grabado. En crema disponible por $60.000.</p>
+                            <div class="producto-footer">
+                                <span class="producto-precio">$50.000</span>
+                                <div class="producto-actions">
+                                    <button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="Abrazo Artesanal (Vino)" data-presentation="750ml en fique" data-price="50000">+ Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="producto-card fade-in">
+                        <div class="producto-media">
+                            <span class="producto-badge">Botella 750ml</span>
+                            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_2.png" alt="Elegancia Roja" loading="lazy">
+                        </div>
+                        <div class="producto-body">
+                            <span class="producto-meta">Tela roja + flores</span>
+                            <h3>Elegancia Roja</h3>
+                            <p>Vestida en tela roja con flores naturales, ramas aromáticas, lazo satinado y corazón de madera grabado.</p>
+                            <div class="producto-footer">
+                                <span class="producto-precio">$55.000</span>
+                                <div class="producto-actions">
+                                    <button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="Elegancia Roja" data-presentation="750ml decorada" data-price="55000">+ Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="producto-card fade-in">
+                        <div class="producto-media">
+                            <span class="producto-badge">Edición Especial</span>
+                            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_3.png" alt="Baldecito edición amor y amistad" loading="lazy">
+                        </div>
+                        <div class="producto-body">
+                            <span class="producto-meta">Canasta de madera · 9 sabores</span>
+                            <h3>Baldecito Amor y Amistad</h3>
+                            <p>Encantadora canasta de madera con asa llena de mini botellas en 9 sabores, lazo rosado y corazón de madera.</p>
+                            <div class="producto-footer">
+                                <span class="producto-precio">$100.000</span>
+                                <div class="producto-actions">
+                                    <button type="button" class="btn btn-dorado btn-sm add-to-cart" data-name="Baldecito Amor y Amistad" data-presentation="Canasta 9 mini botellas" data-price="100000">+ Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </div>
-
-            <div class="container fade-in">
-                <div class="group-catalogo">
-                    <div class="img-articulo">
-                        <img src="plantillas_web_1/imagenes_web/caja_feliz_dia_velas/caja_feliz_dia_velas_1.png"
-                             alt="Ancheta Vino más 2 Velas Vinos Unión" width="200" height="250" loading="lazy">
-                    </div>
-                    <div class="text-articulo">
-                        <h2>Vino + 2 Velas</h2>
-                        <hr>
-                        <p class="descripcion-catalogo">Crea una atmósfera especial con nuestra ancheta de vino y dos velas aromáticas. El regalo ideal para celebrar fechas especiales y crear momentos de unión.</p>
-                        <h5><strong>Incluye:</strong> Botella 750ml + 2 velas</h5>
-                        <h3 class="precio-catalogo">$99.000</h3>
-                        <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-                    </div>
-                </div>
-            </div> -->
-
-            <div class="container fade-in">
-                <div class="group-catalogo">
-                    <div class="img-articulo">
-                        <img src="plantillas_web_1/imagenes_web/valdecito_de_amor/valdecito_de_amor_2.png"
-                             alt="Ancheta Valdecito de Amor con 9 sabores Vinos Unión" width="200" height="250" loading="lazy">
-                    </div>
-                    <div class="text-articulo">
-                        <h2>Baldecito de Amor</h2>
-                        <hr>
-                        <p class="descripcion-catalogo">Nuestra ancheta más popular. Un balde lleno de amor con 9 sabores diferentes para que descubras y compartas todos los sabores artesanales de Vinos Unión.</p>
-                        <h5><strong>Incluye:</strong> 9 mini botellas en diferentes sabores</h5>
-                        <h3 class="precio-catalogo">$90.000</h3>
-                        <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container fade-in">
-    <div class="group-catalogo">
-        <div class="img-articulo">
-            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_4.png"
-                 alt="Ancheta Costalito de Amor Vinos Unión" width="200" height="250" loading="lazy">
-        </div>
-        <div class="text-articulo">
-            <h2>Costalito de Amor</h2>
-            <hr>
-            <p class="descripcion-catalogo">Un regalo sencillo y cálido, envuelto en saco de fique con un lazo elegante y una tarjeta personalizada. Perfecto para sorprender con un toque rústico y artesanal.</p>
-            <h5><strong>Incluye:</strong> Botella Suprema 1200ml envuelta en saco de fique + lazo decorativo + tarjeta</h5>
-            <h3 class="precio-catalogo">$80.000 / Jerez $85.000</h3>
-            <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-        </div>
-    </div>
-</div>
-
-<div class="container fade-in">
-    <div class="group-catalogo">
-        <div class="img-articulo">
-            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_1.png"
-                 alt="Ancheta Abrazo Artesanal Vinos Unión" width="200" height="250" loading="lazy">
-        </div>
-        <div class="text-articulo">
-            <h2>Abrazo Artesanal</h2>
-            <hr>
-            <p class="descripcion-catalogo">Una presentación cálida y natural, con la botella envuelta en fique amarrado con cabuya y un corazón de madera grabado como detalle único. Ideal para regalar con estilo.</p>
-            <h5><strong>Incluye:</strong> Botella 750ml envuelta en fique + corazón de madera grabado</h5>
-            <h3 class="precio-catalogo">Vino $50.000 / Crema $60.000</h3>
-            <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-        </div>
-    </div>
-</div>
-
-<div class="container fade-in">
-    <div class="group-catalogo">
-        <div class="img-articulo">
-            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_2.png"
-                 alt="Ancheta Elegancia Roja Vinos Unión" width="200" height="250" loading="lazy">
-        </div>
-        <div class="text-articulo">
-            <h2>Elegancia Roja</h2>
-            <hr>
-            <p class="descripcion-catalogo">Una ancheta elegante y romántica, vestida en tela roja con flores naturales y ramas aromáticas, rematada con un lazo satinado y un corazón de madera grabado. Perfecta para ocasiones especiales.</p>
-            <h5><strong>Incluye:</strong> Botella 750ml decorada con flores + lazo + corazón de madera grabado</h5>
-            <h3 class="precio-catalogo">$55.000</h3>
-            <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-        </div>
-    </div>
-</div>
-
-<div class="container fade-in">
-    <div class="group-catalogo">
-        <div class="img-articulo">
-            <img src="plantillas_web_1/imagenes_web/anchetas/ancheta_3.png"
-                 alt="Ancheta Cesta de Amor Mini Vinos Unión" width="200" height="250" loading="lazy">
-        </div>
-        <div class="text-articulo">
-            <h2>Baldecito de amor edición amor y amistad</h2>
-            <hr>
-            <p class="descripcion-catalogo">Una encantadora canasta de madera con asa, llena de mini botellas en variados sabores, decorada con un lazo rosado y un corazón de madera. El regalo ideal para compartir en pequeñas dosis de amor.</p>
-            <h5><strong>Incluye:</strong> Canasta con mini botellas con 9 diferentes sabores + lazo decorativo</h5>
-            <h3 class="precio-catalogo">$100.000</h3>
-            <div><a href="https://wa.me/573004941172" target="_blank" rel="noopener" class="bottonew">Comprar</a></div>
-        </div>
-    </div>
-</div> 
-
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="footer-content container">
-            <div class="link colsm-6">
-                <img src="plantillas_web_1/imagenes_web/1x/logo.png"
-                     alt="Vinos Unión - Vinos artesanales del Valle del Cauca"
-                     width="100" height="100" loading="lazy">
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Vinos Unión" loading="lazy">
+                    <p>Vinos artesanales y cremas alcoholizadas elaboradas con pasión en La Unión, Valle del Cauca.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="quienes_somos.html">Quiénes Somos</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="anchetas.html">Anchetas</a></li>
+                        <li><a href="recetas.html">Recetas</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Teléfonos</h4>
+                    <ul>
+                        <li>Alexander Quintero Fernández<br><a href="tel:+573012595478">301 259 5478</a></li>
+                        <li>Stella Ortiz Cardona<br><a href="tel:+573004941172">300 494 1172</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Correo y Redes</h4>
+                    <ul>
+                        <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
+                        <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
+                    </ul>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/573004941172" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp"></a>
+                        <a href="https://www.instagram.com/vinosunion.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram"></a>
+                    </div>
+                </div>
             </div>
-            <div class="link colsm-6">
-                <h3>Teléfono</h3>
-                <ul>
-                    <li>Alexander Quintero Fernández<br> <a href="tel:+573012595478">301 259 5478</a></li>
-                    <li>Stella Ortiz Cardona<br> <a href="tel:+573004941172">300 494 1172</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Correo Electrónico</h3>
-                <ul>
-                    <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
-                    <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Redes Sociales</h3>
-                <p class="rrss">
-                    <a href="https://wa.me/573004941172" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp Vinos Unión" loading="lazy">
-                    </a>
-                    <a href="https://www.instagram.com/vinosunion.oficial/" aria-label="Seguir en Instagram" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram Vinos Unión" loading="lazy">
-                    </a>
-                </p>
+            <div class="footer-bottom">
+                <span>© Vinos Unión · La Unión, Valle del Cauca, Colombia</span>
+                <span>Vinos Artesanales del Valle del Cauca</span>
             </div>
         </div>
     </footer>
 
-    <script src="mejoras.js"></script>
+    <div class="cart-fab">
+        <button type="button" class="cart-toggle-btn" id="cart-toggle" aria-label="Ver pedido">Mi Pedido (<span id="cart-count">0</span>)</button>
+        <a href="https://wa.me/573004941172?text=%C2%A1Hola%20Vinos%20Uni%C3%B3n!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido." target="_blank" rel="noopener" class="wa-btn-float" aria-label="Contactar por WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+    </div>
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Resumen de pedido">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total estimado</span><span id="cart-total-value">$0</span></div>
+            <button type="button" class="btn btn-whatsapp" id="cart-send-whatsapp" style="width:100%;">Enviar Pedido por WhatsApp</button>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
 </body>
 </html>
+

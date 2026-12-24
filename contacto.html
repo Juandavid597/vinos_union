@@ -1,252 +1,219 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Meta Tags SEO -->
-    <title>Contacto - Vinos Unión | Distribuidores y Ventas</title>
-    <meta name="description" content="Contáctanos para ser distribuidor oficial de Vinos Unión. Vinos artesanales del Valle del Cauca. WhatsApp: 300 494 1172 - 301 259 5478">
-    <meta name="keywords" content="contacto vinos unión, distribuidor vinos, ventas vinos artesanales, contacto valle del cauca, vinos unión whatsapp">
-    <meta name="author" content="Vinos Unión">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Contacto - Vinos Unión | Distribuidores y Ventas">
-    <meta property="og:description" content="Sé distribuidor oficial de Vinos Unión. Vinos artesanales del Valle del Cauca.">
-    <meta property="og:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/1x/logo.png">
-    <meta property="og:url" content="https://www.vinosunion.com/contacto.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Vinos Unión">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contacto - Vinos Unión">
-    <meta name="twitter:description" content="Sé distribuidor oficial de vinos artesanales del Valle del Cauca.">
-    <meta name="twitter:image" content="https://www.vinosunion.com/plantillas_web_1/imagenes_web/1x/logo.png">
-    <meta name="twitter:url" content="https://www.vinosunion.com/contacto.html">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="plantillas_web_1/imagenes_web/1x/logo.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.vinosunion.com/contacto.html">
-
-    <!-- Preconnect Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Schema Markup -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "name": "Contacto Vinos Unión",
-        "description": "Página de contacto para distribuidores y clientes de Vinos Unión",
-        "url": "https://www.vinosunion.com/contacto.html",
-        "mainEntity": {
-            "@type": "Organization",
-            "name": "Vinos Unión",
-            "email": "vinosunion@gmail.com",
-            "telephone": "+57-300-494-1172",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "La Unión",
-                "addressRegion": "Valle del Cauca",
-                "addressCountry": "CO"
-            },
-            "contactPoint": [
-                { "@type": "ContactPoint", "telephone": "+57-301-259-5478", "contactType": "sales", "areaServed": "CO", "availableLanguage": "es" },
-                { "@type": "ContactPoint", "telephone": "+57-300-494-1172", "contactType": "customer service", "areaServed": "CO", "availableLanguage": "es" }
-            ]
-        }
-    }
-    </script>
-
-    <!-- Estilos -->
-    <link rel="stylesheet" href="estilos1.css">
-    <link rel="stylesheet" href="mejoras.css">
+    <title>Contacto y Distribuidores | Vinos Unión</title>
+    <meta name="description" content="Contáctanos para pedidos o para ser distribuidor oficial de Vinos Unión en Colombia.">
+    <link rel="icon" type="image/png" href="plantillas_web_1/imagenes_web/1x/logo.png">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header" role="banner">
-        <div class="menu container">
-            <img class="logo" src="plantillas_web_1/imagenes_web/1x/logo.png"
-                 alt="Vinos Unión - Logo de vinos artesanales del Valle del Cauca"
-                 width="120" height="120">
-            <input type="checkbox" id="menu"/>
-            <label for="menu">
-                <img src="plantillas_web_1/imagenes_web/menu_24dp_5F6368_FILL0_wght400_GRAD0_opsz24.svg"
-                     class="menu-icono" alt="Abrir menú de navegación" width="25" height="25">
-            </label>
-            <nav class="navbar" role="navigation" aria-label="Menú principal">
-                <ul>
+    <header class="site-header" role="banner">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo" aria-label="Vinos Unión Inicio">
+                <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Logo Vinos Unión" width="58" height="58">
+                <span class="brand-name">VINOS <span>UNIÓN</span></span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <nav class="navbar" aria-label="Menú principal">
+                <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="quienes_somos.html">Quiénes Somos</a></li>
                     <li><a href="productos.html">Productos</a></li>
                     <li><a href="anchetas.html">Anchetas</a></li>
-                    <li><a href="ofertas.html">Ofertas</a></li>
                     <li><a href="recetas.html">Recetas</a></li>
-                    <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
                 </ul>
             </nav>
-        </div>
 
-        <div class="header-content container">
-            <h1>Contacta a Vinos Unión</h1>
-            <p>Sé parte de nuestra red de distribuidores oficiales</p>
+            <div class="nav-actions">
+                <a href="productos.html" class="btn btn-dorado btn-sm">Ver Catálogo</a>
+            </div>
         </div>
     </header>
 
-    <main role="main">
+    <section class="hero hero-interno" style="background-image: linear-gradient(120deg, rgba(13, 11, 10, 0.86), rgba(91, 25, 36, 0.5)), url('plantillas_web_1/imagenes_web/uncorking-bottle-red-wine.jpg');">
+        <div class="container">
+            <span class="hero-badge">Atención Personalizada</span>
+            <h1>Contacta a <span>Vinos Unión</span></h1>
+            <p class="hero-lead">Realiza tu pedido directo o sé parte de nuestra red de distribuidores oficiales en todo el país.</p>
+        </div>
+    </section>
 
-        <!-- Tarjetas de contacto rápido -->
-        <section class="contacto-rapido container" aria-labelledby="contacto-directo">
-            <h2 id="contacto-directo">Contacto Directo</h2>
-            <p>¿Prefieres contactarnos directamente? Utiliza cualquiera de estos medios:</p>
-            <div class="contacto-cards">
-                <div class="contacto-card">
-                    <h3>WhatsApp</h3>
-                    <p>Respuesta inmediata para pedidos y consultas</p>
-                    <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20me%20interesa%20ser%20distribuidor"
-                       class="bottonew" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-                </div>
-                <div class="contacto-card">
-                    <h3>Llamada</h3>
-                    <p>Atención personalizada para distribuidores</p>
-                    <a href="tel:+573004941172" class="bottone1">Llamar ahora</a>
-                </div>
-                <div class="contacto-card">
-                    <h3>Correo</h3>
-                    <p>Para consultas detalladas y documentación</p>
-                    <a href="mailto:vinosunion@gmail.com?subject=Consulta%20Distribuidor%20Vinos%20Uni%C3%B3n"
-                       class="bottone1">Enviar correo</a>
-                </div>
-            </div>
-        </section>
+    <main>
+        <section class="section">
+            <div class="container">
 
-        <!-- Formulario — estructura exactamente igual al original -->
-        <section class="form1" aria-labelledby="titulo-formulario">
-            <div class="container flexcontact">
-
-                <div class="form-info form-colum">
-                    <div class="info-contact">
-                        <img src="plantillas_web_1/imagenes_web/1x/logo.png"
-                             alt="Vinos Unión" width="200" loading="lazy">
-                        <h2 id="formulario-distribuidor">Información de Contacto</h2>
-                        <hr>
-                        <h3>Teléfonos Directos</h3>
-                        <ul>
-                            <li><strong>Alexander Quintero Fernández</strong><br>
-                                <a href="tel:+573012595478">301 259 5478</a>
-                            </li>
-                            <li><strong>Stella Ortiz Cardona</strong><br>
-                                <a href="tel:+573004941172">300 494 1172</a>
-                            </li>
-                        </ul>
-                        <h3>Correos Electrónicos</h3>
-                        <ul>
-                            <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
-                            <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
-                        </ul>
-                        <h3>Horario de Atención</h3>
-                        <p>Lunes a Domingo: 8:00 AM - 8:00 PM</p>
-                        <h3>Ubicación</h3>
-                        <p>La Unión, Valle del Cauca, Colombia</p>
+                <!-- Tarjetas rápidas -->
+                <div class="contacto-cards-grid">
+                    <div class="contacto-box fade-in">
+                        <h3>WhatsApp</h3>
+                        <p>Respuesta inmediata para pedidos y consultas comerciales.</p>
+                        <a href="https://wa.me/573004941172?text=Hola%20Vinos%20Uni%C3%B3n%2C%20me%20interesa%20ser%20distribuidor" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Escribir por WhatsApp</a>
+                    </div>
+                    <div class="contacto-box fade-in">
+                        <h3>Llamada Directa</h3>
+                        <p>Atención personalizada para distribuidores y eventos.</p>
+                        <a href="tel:+573004941172" class="btn btn-oscuro btn-sm">Llamar 300 494 1172</a>
+                    </div>
+                    <div class="contacto-box fade-in">
+                        <h3>Correo Electrónico</h3>
+                        <p>Para cotizaciones detalladas y alianzas comerciales.</p>
+                        <a href="mailto:vinosunion@gmail.com?subject=Consulta%20Distribuidor%20Vinos%20Uni%C3%B3n" class="btn btn-outline-oscuro btn-sm">Enviar correo</a>
                     </div>
                 </div>
 
-                <div class="formulario">
-                    <form id="miForm" novalidate aria-labelledby="titulo-formulario">
-                        <h2 id="titulo-formulario">Formulario para Distribuidores</h2>
-                        <p>¿Quieres ser un distribuidor oficial de Vinos Unión? Completa el formulario y nos pondremos en contacto contigo.</p>
+                <!-- Panel info + Formulario -->
+                <div class="contacto-layout">
+                    <aside class="contacto-panel fade-in">
+                        <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Vinos Unión" loading="lazy">
+                        <h3>Información de Contacto</h3>
 
-                        <div class="form-grupo">
-                            <label for="userName">Nombre Completo *</label>
-                            <input type="text" id="userName" name="userName"
-                                   placeholder="Ingresa tu nombre completo" autocomplete="name">
-                            <span class="form-error" id="error-nombre" role="alert"></span>
+                        <div class="contacto-dato">
+                            <strong>Teléfonos Directos</strong>
+                            <p>Alexander Quintero Fernández<br><a href="tel:+573012595478">301 259 5478</a></p>
+                            <p style="margin-top:8px;">Stella Ortiz Cardona<br><a href="tel:+573004941172">300 494 1172</a></p>
                         </div>
 
-                        <div class="form-grupo">
-                            <label for="email">Correo Electrónico *</label>
-                            <input type="email" id="email" name="email"
-                                   placeholder="tu@email.com" autocomplete="email">
-                            <span class="form-error" id="error-email" role="alert"></span>
+                        <div class="contacto-dato">
+                            <strong>Correos Electrónicos</strong>
+                            <p><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></p>
+                            <p><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></p>
                         </div>
 
-                        <div class="form-grupo">
-                            <label for="userPhone">Teléfono de Contacto *</label>
-                            <input type="tel" id="userPhone" name="userPhone"
-                                   placeholder="+57 300 000 0000" autocomplete="tel">
-                            <span class="form-error" id="error-telefono" role="alert"></span>
+                        <div class="contacto-dato">
+                            <strong>Horario de Atención</strong>
+                            <p>Lunes a Domingo: 8:00 AM - 8:00 PM</p>
                         </div>
 
-                        <div class="form-grupo">
-                            <label for="userCity">Ciudad o Municipio *</label>
-                            <input type="text" id="userCity" name="userCity"
-                                   placeholder="¿En qué ciudad quieres distribuir?">
-                            <span class="form-error" id="error-ciudad" role="alert"></span>
+                        <div class="contacto-dato" style="margin-bottom:0;">
+                            <strong>Ubicación</strong>
+                            <p>La Unión, Valle del Cauca, Colombia</p>
                         </div>
+                    </aside>
 
-                        <div class="form-grupo">
-                            <label for="userMessage">Mensaje Adicional</label>
-                            <textarea id="userMessage" name="userMessage"
-                                      placeholder="Cuéntanos sobre tu experiencia en distribución..."></textarea>
-                        </div>
+                    <div class="form-card fade-in">
+                        <form id="miForm" novalidate>
+                            <h2>Formulario para Distribuidores</h2>
+                            <p>¿Quieres ser distribuidor oficial de Vinos Unión? Completa el formulario y te contactaremos en menos de 24 horas.</p>
 
-                        <button class="bottone2" type="submit">Enviar Solicitud</button>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="userName">Nombre Completo *</label>
+                                    <input type="text" id="userName" name="userName" placeholder="Tu nombre completo" autocomplete="name">
+                                    <span class="form-error" id="error-nombre" role="alert"></span>
+                                </div>
 
-                        <div class="form-exito" id="form-exito" role="status">
-                            ¡Solicitud enviada! Abriendo WhatsApp para completar el contacto...
-                        </div>
+                                <div class="form-group">
+                                    <label for="email">Correo Electrónico *</label>
+                                    <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email">
+                                    <span class="form-error" id="error-email" role="alert"></span>
+                                </div>
 
-                        <p class="form-nota">* Campos obligatorios. Nos contactaremos contigo en un máximo de 24 horas.</p>
-                    </form>
+                                <div class="form-group">
+                                    <label for="userPhone">Teléfono de Contacto *</label>
+                                    <input type="tel" id="userPhone" name="userPhone" placeholder="+57 300 000 0000" autocomplete="tel">
+                                    <span class="form-error" id="error-telefono" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="userCity">Ciudad o Municipio *</label>
+                                    <input type="text" id="userCity" name="userCity" placeholder="¿En qué ciudad quieres distribuir?">
+                                    <span class="form-error" id="error-ciudad" role="alert"></span>
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="userMessage">Mensaje Adicional</label>
+                                    <textarea id="userMessage" name="userMessage" placeholder="Cuéntanos sobre tu experiencia o interés en distribución..."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-dorado" style="width:100%;">Enviar Solicitud por WhatsApp</button>
+
+                            <div class="form-exito" id="form-exito" role="status">
+                                ¡Solicitud lista! Abriendo WhatsApp para completar el contacto...
+                            </div>
+                        </form>
+                    </div>
                 </div>
 
             </div>
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="footer-content container">
-            <div class="link colsm-6">
-                <img src="plantillas_web_1/imagenes_web/1x/logo.png"
-                     alt="Vinos Unión" width="100" height="100" loading="lazy">
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="plantillas_web_1/imagenes_web/1x/logo.png" alt="Vinos Unión" loading="lazy">
+                    <p>Vinos artesanales y cremas alcoholizadas elaboradas con pasión en La Unión, Valle del Cauca.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="quienes_somos.html">Quiénes Somos</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="anchetas.html">Anchetas</a></li>
+                        <li><a href="recetas.html">Recetas</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Teléfonos</h4>
+                    <ul>
+                        <li>Alexander Quintero Fernández<br><a href="tel:+573012595478">301 259 5478</a></li>
+                        <li>Stella Ortiz Cardona<br><a href="tel:+573004941172">300 494 1172</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Correo y Redes</h4>
+                    <ul>
+                        <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
+                        <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
+                    </ul>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/573004941172" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp"></a>
+                        <a href="https://www.instagram.com/vinosunion.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><img src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram"></a>
+                    </div>
+                </div>
             </div>
-            <div class="link colsm-6">
-                <h3>Teléfono</h3>
-                <ul>
-                    <li>Alexander Quintero Fernández<br><a href="tel:+573012595478">301 259 5478</a></li>
-                    <li>Stella Ortiz Cardona<br><a href="tel:+573004941172">300 494 1172</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Correo Electrónico</h3>
-                <ul>
-                    <li><a href="mailto:vinosunion@gmail.com">vinosunion@gmail.com</a></li>
-                    <li><a href="mailto:alextennis007@gmail.com">alextennis007@gmail.com</a></li>
-                </ul>
-            </div>
-            <div class="link colsm-6">
-                <h3>Síguenos en Redes Sociales</h3>
-                <p class="rrss">
-                    <a href="https://wa.me/573004941172" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/whatsapp-3.svg" alt="WhatsApp Vinos Unión" loading="lazy">
-                    </a>
-                    <a href="https://www.instagram.com/vinosunion.oficial/" aria-label="Seguir en Instagram" target="_blank" rel="noopener">
-                        <img height="30" width="30" src="plantillas_web_1/imagenes_web/1x/instagram-2016-5.svg" alt="Instagram Vinos Unión" loading="lazy">
-                    </a>
-                </p>
+            <div class="footer-bottom">
+                <span>© Vinos Unión · La Unión, Valle del Cauca, Colombia</span>
+                <span>Vinos Artesanales del Valle del Cauca</span>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="mejoras.js"></script>
+    <div class="cart-fab">
+        <button type="button" class="cart-toggle-btn" id="cart-toggle" aria-label="Ver pedido">Mi Pedido (<span id="cart-count">0</span>)</button>
+        <a href="https://wa.me/573004941172?text=%C2%A1Hola%20Vinos%20Uni%C3%B3n!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido." target="_blank" rel="noopener" class="wa-btn-float" aria-label="Contactar por WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+    </div>
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Resumen de pedido">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total estimado</span><span id="cart-total-value">$0</span></div>
+            <button type="button" class="btn btn-whatsapp" id="cart-send-whatsapp" style="width:100%;">Enviar Pedido por WhatsApp</button>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
 </body>
 </html>
+
