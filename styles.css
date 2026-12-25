@@ -1425,28 +1425,34 @@ h1, h2, h3.editorial {
 .footer-socials {
     display: flex;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 12px;
 }
 
 .footer-socials a {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    display: flex;
+    border: 1px solid rgba(191, 158, 96, 0.45);
+    background: transparent;
+    color: var(--dorado);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.25s ease, transform 0.25s ease;
+    transition: all 0.3s ease;
+}
+
+.footer-socials a svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
 }
 
 .footer-socials a:hover {
     background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--negro);
     transform: translateY(-2px);
-}
-
-.footer-socials img {
-    width: 20px;
-    height: 20px;
+    box-shadow: 0 6px 18px rgba(191, 158, 96, 0.28);
 }
 
 .footer-bottom {
